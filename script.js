@@ -1,1 +1,70 @@
-console.log("GreenBasket loaded");
+function getCart() {
+  try {
+    return JSON.parse(localStorage.getItem("cart")) || [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function addToCart(name, price, inputId) {
+  const qty = Number(document.getElementById(inputId).value);
+
+  if (!isValidQuantity(qty)) {
+    alert("Please enter a positive whole number");
+    return;
+  }
+
+  const cart = getCart();
+  const item = cart.find(i => i.name === name);
+
+  if (item) {
+    item.qty += qty;
+  } else {
+    cart.push({ name, price, qty });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(name + " added to cart");
+}
+
+function showCart() {
+  const body = document.getElementById("cart-body");
+  if (!body) return;
+
+  const cart = getCart();
+  const table = document.getElementById("cart-table");
+  const emptyMsg = document.getElementById("empty-msg");
+
+  if (cart.length === 0) {
+    table.style.display = "none";
+    emptyMsg.style.display = "block";
+    return;
+  }
+
+  emptyMsg.style.display = "none";
+
+  const amounts = [];
+  body.innerHTML = "";
+
+  cart.forEach(i => {
+    const amount = calculateAmount(i.price, i.qty);
+    amounts.push(amount);
+
+    body.innerHTML +=
+      "<tr><td>" + i.name +
+      "</td><td>Rs. " + i.price +
+      "</td><td>" + i.qty +
+      "</td><td>Rs. " + amount +
+      "</td></tr>";
+  });
+
+  document.getElementById("cart-total").textContent =
+    "Total: Rs. " + calculateCartTotal(amounts);
+}
+
+function clearCart() {
+  localStorage.removeItem("cart");
+  location.reload();
+}
+
+showCart();

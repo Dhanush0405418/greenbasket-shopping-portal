@@ -23,17 +23,22 @@ jobs:
 
       - name: Validate required files
         run: |
-          for f in index.html products.html cart.html style.css script.js; do
+          for f in index.html products.html cart.html style.css script.js business-logic.js tests/shopping.test.js; do
             test -f "$f" || { echo "Missing $f"; exit 1; }
           done
 
       - name: Validate JavaScript syntax
-        run: node --check script.js
+        run: |
+          node --check script.js
+          node --check business-logic.js
+
+      - name: Run automated tests
+        run: node --test tests/
 
       - name: Prepare website artifact
         run: |
           mkdir site
-          cp *.html style.css script.js site/
+          cp *.html style.css script.js business-logic.js site/
 
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -47,10 +52,6 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
-    permissions:
-      pages: write
-      id-token: write
 
     steps:
       - id: deployment
