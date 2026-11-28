@@ -34,9 +34,11 @@ function showCart() {
   const cart = getCart();
   const table = document.getElementById("cart-table");
   const emptyMsg = document.getElementById("empty-msg");
+  const summary = document.getElementById("summary");
 
   if (cart.length === 0) {
     table.style.display = "none";
+    summary.style.display = "none";
     emptyMsg.style.display = "block";
     return;
   }
@@ -58,8 +60,16 @@ function showCart() {
       "</td></tr>";
   });
 
-  document.getElementById("cart-total").textContent =
-    "Total: Rs. " + calculateCartTotal(amounts);
+  const subtotal = calculateCartTotal(amounts);
+
+  document.getElementById("subtotal").textContent =
+    "Shopping subtotal: Rs. " + subtotal;
+
+  document.getElementById("discount").textContent =
+    "Discount: Rs. " + calculateDiscount(subtotal);
+
+  document.getElementById("final").textContent =
+    "Final payable: Rs. " + calculateFinalPayable(subtotal);
 }
 
 function clearCart() {

@@ -18,7 +18,9 @@
   </nav>
 
   <main>
-    <h1>Shopping cart</h1>
+    <h1>Shopping cart &amp; checkout</h1>
+
+    <p>Special offer: 10% off orders of Rs. 500 or more</p>
 
     <p id="empty-msg">Your cart is empty</p>
 
@@ -34,7 +36,11 @@
       <tbody id="cart-body"></tbody>
     </table>
 
-    <h2 id="cart-total"></h2>
+    <div id="summary">
+      <p id="subtotal"></p>
+      <p id="discount"></p>
+      <h2 id="final"></h2>
+    </div>
 
     <button onclick="clearCart()">Clear cart</button>
 

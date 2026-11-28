@@ -3,7 +3,8 @@ const assert = require("node:assert/strict");
 
 const {
   calculateAmount,
-  calculateCartTotal
+  calculateCartTotal,
+  calculateFinalPayable
 } = require("../business-logic.js");
 
 test("TC-01 price x quantity", () => {
@@ -16,4 +17,8 @@ test("TC-02 cart total", () => {
 
 test("TC-03 empty cart", () => {
   assert.equal(calculateCartTotal([]), 0);
+});
+
+test("TC-04 final payable for subtotal 600 with 10% discount", () => {
+  assert.equal(calculateFinalPayable(600), 540);
 });

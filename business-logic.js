@@ -1,3 +1,5 @@
+const DISCOUNT_PERCENT = 10;
+
 function calculateAmount(price, quantity) {
   return price * quantity;
 }
@@ -10,10 +12,24 @@ function isValidQuantity(quantity) {
   return Number.isInteger(quantity) && quantity > 0;
 }
 
+function calculateDiscount(subtotal) {
+  if (subtotal >= 500) {
+    return (subtotal * DISCOUNT_PERCENT) / 100;
+  }
+
+  return 0;
+}
+
+function calculateFinalPayable(subtotal) {
+  return subtotal - calculateDiscount(subtotal);
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
     calculateAmount,
     calculateCartTotal,
-    isValidQuantity
+    isValidQuantity,
+    calculateDiscount,
+    calculateFinalPayable
   };
 }
