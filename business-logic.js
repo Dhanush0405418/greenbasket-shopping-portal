@@ -1,4 +1,4 @@
-const DISCOUNT_PERCENT = 10;
+const DISCOUNT_PERCENT = 20;
 
 function calculateAmount(price, quantity) {
   return price * quantity;
